@@ -1,0 +1,19 @@
+{
+  "name": "idea-web",
+  "version": "1.0.0",
+  "description": "A local Ollama-powered idea expansion web app.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "keywords": [
+    "idea",
+    "ollama",
+    "qwen",
+    "creative-tool"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

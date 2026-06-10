@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Idea Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" id="stage" aria-label="创意发散画布">
+        <svg class="links" id="links" aria-hidden="true"></svg>
+        <div class="nodes" id="nodes"></div>
+
+        <form class="prompt is-center" id="promptForm" autocomplete="off">
+          <input
+            id="seedInput"
+            name="seed"
+            type="text"
+            maxlength="40"
+            placeholder="输入一个词或短句"
+            aria-label="输入一个词或短句"
+          />
+          <button type="submit" aria-label="发送">
+            <span>↵</span>
+          </button>
+        </form>
+      </section>
+
+      <button class="history-button" id="historyButton" aria-label="历史记录">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <aside class="history-panel" id="historyPanel" aria-label="历史记录">
+        <div class="panel-head">
+          <strong>历史</strong>
+          <button type="button" id="closeHistory" aria-label="关闭">×</button>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </aside>
+
+      <section class="selection-tray" id="selectionTray" aria-live="polite">
+        <div class="selected-meta">
+          <strong id="selectedCount">已选 0</strong>
+          <button type="button" id="clearSelected">清空</button>
+        </div>
+        <div class="selected-list" id="selectedList"></div>
+        <input
+          class="idea-type"
+          id="ideaType"
+          type="text"
+          maxlength="32"
+          placeholder="方案类型"
+          aria-label="方案类型"
+        />
+        <button class="idea-button" type="button" id="ideaButton">组合创意</button>
+      </section>
+
+      <section class="idea-panel" id="ideaPanel" aria-label="创意方案">
+        <div class="panel-head">
+          <strong>创意方案</strong>
+          <button type="button" id="closeIdeas" aria-label="关闭">×</button>
+        </div>
+        <div class="idea-list" id="ideaList"></div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
