@@ -1,37 +1,99 @@
 # Idea Web
 
-Idea Web 是一个基于本地 Ollama 模型的创意发散网页工具。它可以围绕一个词或短句生成相关联想词，并用花朵式画布展示发散关系。继续点击词语时，会在新的区域生成另一朵联想花，帮助用户从一个想法自然扩展到更多方向。
+**Turn a single word into a living map of ideas.**  
+Idea Web is a local-first creative thinking tool that helps you expand words, discover related directions, and turn scattered inspiration into usable ideas.
 
-项目默认使用本地模型 `qwen3:14b`，不调用远程 LLM，也不需要任何云端 API key。
+Idea Web 是一个本地优先的创意发散工具。输入一个词，它会生成一组相关联想词，并以花朵式画布呈现出来。你可以继续点击任意词语，让想法在新的区域继续开花，也可以选择多个词组合成创意方案。
 
-## 功能特点
+它适合用来做选题发散、产品灵感、内容策划、品牌活动、创意练习，以及任何需要“从一个点长出更多可能性”的场景。
 
-- 本地 LLM 推理：默认调用 Ollama 的 `qwen3:14b`
-- 词语发散：输入词语后生成 8 个相关联想词
-- 花朵式画布：每次发散形成独立花状分支，减少互相干扰
-- 连续扩散：点击任意词语，可在新区域继续生成下一组关联词
-- 选择词语：右键词语加入选择，用多个词组合生成创意方案
-- 大画布交互：支持拖拽、滚动和自动扩展
-- 本地历史：历史记录和画布状态保存在浏览器本地
-- 零构建依赖：使用 Node.js 原生 HTTP 服务和静态前端文件
+## Why Idea Web
 
-## 适合场景
+很多灵感工具只会给你一串列表。Idea Web 更关注“看见关系”：
 
-- 创意构思
-- 选题发散
+- 从一个词开始，把想法自然展开
+- 用花朵式结构减少混乱，让每次发散都形成独立分支
+- 保留上下文，帮助你从词语连接中发现新方向
+- 本地模型运行，不依赖远程 API key
+- 画布和历史留在浏览器本地，更适合个人灵感整理
+
+## Core Features
+
+- **Local-first AI**  
+  默认调用本地 Ollama 模型，推荐 `qwen3:14b`。
+
+- **Flower-style idea map**  
+  每次发散形成一朵独立的“联想花”，更容易阅读和继续扩展。
+
+- **Continuous expansion**  
+  点击任意词语，可以在新区域继续生成下一组关联词。
+
+- **Idea composition**  
+  右键选择多个词语，再组合生成创意方案。
+
+- **Large canvas**  
+  支持拖拽、滚动和自动扩展，适合长时间发散。
+
+- **Private by default**  
+  不内置远程 LLM API key，没有分析脚本，历史保存在当前浏览器本地。
+
+## Use Cases
+
+- 内容选题发散
+- 短视频栏目策划
 - 产品概念探索
-- 内容栏目策划
-- 品牌活动灵感整理
-- 个人知识和词语联想练习
+- 品牌活动创意
+- 写作灵感整理
+- 个人知识联想
+- 本地 AI 创意工作流实验
 
-## 技术栈
+## Tech Stack
 
-- Node.js 原生 HTTP 服务
+- Node.js native HTTP server
 - HTML / CSS / JavaScript
-- Ollama 本地模型接口
-- 默认模型：`qwen3:14b`
+- Ollama local model API
+- Default model: `qwen3:14b`
 
-## 目录结构
+## Quick Start
+
+Install and start Ollama, then pull a local model:
+
+```powershell
+ollama pull qwen3:14b
+```
+
+Clone and run the project:
+
+```powershell
+git clone <your-repository-url>
+cd idea-web
+$env:PORT="5175"
+$env:OLLAMA_BASE_URL="http://localhost:11434"
+$env:LOCAL_LLM_MODEL="qwen3:14b"
+node server.mjs
+```
+
+Open:
+
+```text
+http://localhost:5175
+```
+
+Or use:
+
+```powershell
+npm start
+```
+
+## Configuration
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `PORT` | `5173` | Web server port |
+| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama service URL |
+| `LOCAL_LLM_MODEL` | `qwen3:14b` | Local model name |
+
+## Project Structure
 
 ```text
 .
@@ -43,124 +105,39 @@ Idea Web 是一个基于本地 Ollama 模型的创意发散网页工具。它可
 ├── .gitignore
 ├── LICENSE
 ├── package.json
+├── PRIVACY.md
 ├── README.md
 └── server.mjs
 ```
 
-## 环境要求
-
-- Node.js 20 或更高版本
-- Ollama
-- 已安装本地模型，例如：
-
-```powershell
-ollama pull qwen3:14b
-```
-
-确认模型存在：
-
-```powershell
-ollama list
-```
-
-## 启动项目
-
-复制环境变量示例：
-
-```powershell
-Copy-Item .env.example .env
-```
-
-PowerShell 临时启动：
-
-```powershell
-$env:PORT="5175"
-$env:OLLAMA_BASE_URL="http://localhost:11434"
-$env:LOCAL_LLM_MODEL="qwen3:14b"
-node server.mjs
-```
-
-浏览器打开：
-
-```text
-http://localhost:5175
-```
-
-也可以使用：
-
-```powershell
-npm start
-```
-
-## 环境变量
-
-| 变量 | 默认值 | 说明 |
-| --- | --- | --- |
-| `PORT` | `5173` | 网页服务端口 |
-| `OLLAMA_BASE_URL` | `http://localhost:11434` | Ollama 服务地址 |
-| `LOCAL_LLM_MODEL` | `qwen3:14b` | 本地模型名称 |
-
-## 本地接口
+## API
 
 ### `POST /api/expand`
 
-围绕输入词生成关联词。
-
-请求示例：
+Generate related terms from a seed word.
 
 ```json
 {
-  "seed": "拍照",
+  "seed": "photography",
   "anchor": "",
   "selected": [],
   "existing": []
 }
 ```
 
-返回示例：
-
-```json
-{
-  "seedEn": "Taking Photos",
-  "terms": [
-    {
-      "zh": "相机",
-      "en": "Camera",
-      "note": "拍照需要的工具",
-      "style": "具体物件"
-    }
-  ],
-  "model": "qwen3:14b"
-}
-```
-
 ### `POST /api/ideas`
 
-用已选词组合生成创意方案。
-
-请求示例：
+Generate creative ideas from selected terms.
 
 ```json
 {
-  "selected": ["相机", "构图", "光线"],
-  "ideaType": "短视频栏目"
+  "selected": ["camera", "lighting", "composition"],
+  "ideaType": "short video series"
 }
 ```
 
-## 隐私说明
+## Philosophy
 
-- 项目不内置远程 LLM API key
-- 项目默认只调用本地 Ollama 服务
-- 没有埋点、统计或第三方分析脚本
-- 画布历史保存在当前浏览器的 `localStorage`
-- `.env` 和 `.env.*` 已加入 `.gitignore`，不会被提交
+Idea Web is built around a simple belief: creative thinking is easier when ideas are visible, connected, and private enough to be messy.
 
-更多细节见 [PRIVACY.md](PRIVACY.md)。
-
-## 发布到 GitHub
-
-如果你准备把项目开源到 GitHub，可以参考 [GITHUB_PUBLISH.md](GITHUB_PUBLISH.md)。
-
-## License
-
-MIT
+Start with one word. Let it bloom.
